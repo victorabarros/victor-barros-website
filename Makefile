@@ -7,6 +7,8 @@ OLLAMA_MODEL?=qwen2.5:7b
 YELLOW=$(shell printf '\033[0;1;33m')
 COLOR_OFF=$(shell printf '\033[0;1;0m')
 
+.PHONY: kill-containers docker-command run build test lint commit-llm-generated push p
+
 kill-containers:
 ifneq ($(shell docker ps -a --filter "name=${APP_NAME}" -aq 2> /dev/null | wc -l | bc), 0)
 	@echo "${YELLOW}Removing containers${COLOR_OFF}"
@@ -26,6 +28,18 @@ run:
 	@clear
 	@echo "${YELLOW}Running ${APP_NAME} on http://localhost:${PORT}/${COLOR_OFF}"
 	@make -s docker-command COMMAND="yarn && yarn dev"
+
+build:
+	@echo "${YELLOW}Building ${APP_NAME}${COLOR_OFF}"
+	@make -s docker-command COMMAND="yarn && yarn build"
+
+test:
+	@echo "${YELLOW}Testing ${APP_NAME}${COLOR_OFF}"
+	@make -s docker-command COMMAND="yarn && yarn test"
+
+lint:
+	@echo "${YELLOW}Linting ${APP_NAME}${COLOR_OFF}"
+	@make -s docker-command COMMAND="yarn && yarn lint"
 
 # Git
 

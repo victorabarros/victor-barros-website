@@ -8,6 +8,11 @@ https://victor.barros.engineer/
 ```sh
 # Run in debug mode (hot reload)
 make run
+
+# Build, test, and lint through Docker
+make build
+make test
+make lint
 ```
 
 ## prod settings

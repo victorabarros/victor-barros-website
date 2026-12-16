@@ -5,7 +5,8 @@
     "build": "next build",
     "dev": "next",
     "start": "next start",
-    "lint": "prettier . --write"
+    "lint": "prettier . --write",
+    "test": "node --test test/gif-routes.test.js"
   },
   "dependencies": {
     "babel-plugin-react-native-web": "0.19.13",
